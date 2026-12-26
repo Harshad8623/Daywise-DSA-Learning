@@ -48,3 +48,47 @@ class Solution:
 
 # Time complexity: O(n) - One pass for sum(nums) and one pass for the loop.
 # Space complexity: O(1) - We keep only a few variables.
+
+# Improved Readability Using enumerate()
+class Solution:
+    def pivotIndex(self, nums: list[int]) -> int:
+        right_sum = sum(nums)
+        left_sum = 0
+
+        for i, num in enumerate(nums):
+            right_sum -= num
+
+            if left_sum == right_sum:
+                return i
+
+            left_sum += num
+
+        return -1
+
+"""
+Another Solution — Mathematical Approach
+We know that:
+
+Total = LeftSum + CurrentElement + RightSum
+
+At the pivot index:
+
+LeftSum = RightSum
+
+Therefore:
+
+boxed{Total = 2 \times LeftSum + CurrentElement}
+"""
+
+class Solution:
+    def pivotIndex(self, nums: list[int]) -> int:
+        total = sum(nums)
+        left_sum = 0
+
+        for i, num in enumerate(nums):
+            if 2 * left_sum + num == total:
+                return i
+
+            left_sum += num
+
+        return -1
