@@ -111,8 +111,41 @@ for i in range(max(a, b), (a * b) + 1):
 # Auxiliary Space: O(1)
 
 
-# Optimised LCM Using GCD
+# Optimised LCM Using GCD for 2 numbers
 a, b = map(int, input().split())
+prod = a * b
 
 while b != 0:
     a, b = b, a % b
+
+gcd = a
+
+lcm = prod // gcd
+print(lcm)
+
+
+# LCM of multiple numbers is correct using brute force
+ls = list(map(int, input().split()))
+a = ls[0]
+for i in range(1, len(ls)):
+    b = ls[i]
+    for j in range(max(a, b), a * b + 1):
+        if (j % a == 0) and (j % b == 0):
+            a = j
+            break
+print(a)
+
+
+# LCM of Multiple Numbers using Euclidean algorithm
+
+ls = list(map(int, input().split()))
+a = ls[0]
+for i in range(1, len(ls)):
+    b = ls[i]
+    prod = a * b
+    while b != 0:
+        a, b = b, a % b
+    gcd = a
+    lcm = prod // gcd
+    a = lcm
+print(a)
